@@ -13,9 +13,14 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
     {{-- Header Banner --}}
-    <header class="bg-gradient-to-r from-amber-600 to-orange-600 py-8 px-4 text-center shadow-lg">
+    <header class="bg-gradient-to-r from-amber-600 to-orange-600 py-8 px-4 text-center shadow-lg relative">
         <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">{{ $restaurant->name }}</h1>
         <p class="text-amber-100 mt-1 text-sm md:text-base">📍 {{ $restaurant->address ?? 'Main Dining' }} · 📞 {{ $restaurant->phone }}</p>
+        
+        <div class="flex justify-center gap-2 mt-4">
+            <a href="{{ route('lang.switch', 'en') }}" class="px-3.5 py-1 text-xs rounded-full font-bold transition-all {{ app()->getLocale() === 'en' ? 'bg-slate-950 text-amber-400 shadow-md' : 'bg-amber-700/60 text-white hover:bg-amber-800' }}">🇬🇧 English</a>
+            <a href="{{ route('lang.switch', 'my') }}" class="px-3.5 py-1 text-xs rounded-full font-bold transition-all {{ app()->getLocale() === 'my' ? 'bg-slate-950 text-amber-400 shadow-md' : 'bg-amber-700/60 text-white hover:bg-amber-800' }}">🇲🇲 မြန်မာ</a>
+        </div>
     </header>
 
     {{-- Main Container --}}

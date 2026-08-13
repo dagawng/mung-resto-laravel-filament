@@ -50,6 +50,12 @@
                     </span>
                     LIVE KDS
                 </div>
+
+                {{-- Language Switcher --}}
+                <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-full p-1 text-xs font-bold">
+                    <a href="{{ route('lang.switch', 'en') }}" class="px-2.5 py-1 rounded-full transition-all {{ app()->getLocale() === 'en' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white' }}">EN</a>
+                    <a href="{{ route('lang.switch', 'my') }}" class="px-2.5 py-1 rounded-full transition-all {{ app()->getLocale() === 'my' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white' }}">မြန်မာ</a>
+                </div>
             </div>
         </div>
 
