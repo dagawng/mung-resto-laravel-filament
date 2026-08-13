@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Concerns\BelongsToTenant;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Supplier extends Model
+{
+    use HasFactory, BelongsToTenant;
+
+    protected $fillable = [
+        'restaurant_id',
+        'name',
+        'contact_name',
+        'email',
+        'phone',
+        'address',
+        'payment_terms',
+        'lead_time_days',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'lead_time_days' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public function purchaseOrders(): HasMany
+    {
+        return $this->hasMany(PurchaseOrder::class);
+    }
+}
