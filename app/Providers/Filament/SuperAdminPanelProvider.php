@@ -30,6 +30,16 @@ class SuperAdminPanelProvider extends PanelProvider
             ->login()
             ->brandName('RestoOS Super Admin')
             ->sidebarCollapsibleOnDesktop()
+            ->userMenuItems([
+                \Filament\Navigation\MenuItem::make()
+                    ->label('🇬🇧 English')
+                    ->url(fn () => url('/lang/en'))
+                    ->icon('heroicon-o-language'),
+                \Filament\Navigation\MenuItem::make()
+                    ->label('🇲🇲 မြန်မာ (Burmese)')
+                    ->url(fn () => url('/lang/my'))
+                    ->icon('heroicon-o-language'),
+            ])
             ->colors([
                 'primary' => Color::Amber,
             ])

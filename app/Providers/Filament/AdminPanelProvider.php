@@ -30,6 +30,16 @@ class AdminPanelProvider extends PanelProvider
             ->tenant(\App\Models\Restaurant::class, slugAttribute: 'slug')
             ->brandName(fn () => \Filament\Facades\Filament::getTenant()?->name ?? 'RestoOS')
             ->sidebarCollapsibleOnDesktop()
+            ->userMenuItems([
+                \Filament\Navigation\MenuItem::make()
+                    ->label('🇬🇧 English')
+                    ->url(fn () => url('/lang/en'))
+                    ->icon('heroicon-o-language'),
+                \Filament\Navigation\MenuItem::make()
+                    ->label('🇲🇲 မြန်မာ (Burmese)')
+                    ->url(fn () => url('/lang/my'))
+                    ->icon('heroicon-o-language'),
+            ])
             ->colors([
                 'primary' => Color::Emerald,
             ])
