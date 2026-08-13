@@ -42,8 +42,8 @@ class UserResource extends Resource
                             ->unique(ignoreRecord: true),
                         TextInput::make('password')
                             ->password()
-                            ->declineWithEmpty()
-                            ->required(fn ($context) => $context === 'create')
+                            ->dehydrated(fn ($state) => filled($state))
+                            ->required(fn (string $operation): bool => $operation === 'create')
                             ->minLength(8),
                         Select::make('restaurant_id')
                             ->label('Assigned Tenant Restaurant')
