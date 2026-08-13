@@ -23,6 +23,23 @@ class User extends Authenticatable implements FilamentUser, HasTenants
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
 
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user): bool {
+            // 1. Prevent logged-in user from deleting their own active account
+            if (auth()->check() && auth()->id() === $user->id) {
+                throw new \InvalidArgumentException('Security Exception: You cannot delete your own account while logged in.');
+            }
+
+            // 2. Prevent deleting the last remaining Super Admin account
+            if ($user->is_super_admin && User::where('is_super_admin', true)->count() <= 1) {
+                throw new \InvalidArgumentException('Security Exception: Cannot delete the last remaining Super Admin account.');
+            }
+
+            return true;
+        });
+    }
+
     protected function casts(): array
     {
         return [
